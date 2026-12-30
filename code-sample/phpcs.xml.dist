@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<ruleset name="Sale Keeper">
+	<description>The coding standards of WordPress for the plugin. The tests follow PHPUnit.</description>
+
+	<file>sale-keeper</file>
+	<arg name="extensions" value="php"/>
+	<arg name="basepath" value="."/>
+	<arg value="ps"/>
+
+	<config name="minimum_wp_version" value="7.1"/>
+	<config name="text_domain" value="sale-keeper"/>
+	<rule ref="WordPress"/>
+</ruleset>

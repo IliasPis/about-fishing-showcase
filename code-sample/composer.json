@@ -1,0 +1,33 @@
+{
+    "name": "iliaspis/sale-keeper",
+    "description": "A WooCommerce plugin that protects the sales of a shop from automatic updates. A code sample.",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.2"
+    },
+    "require-dev": {
+        "php-stubs/woocommerce-stubs": "^11.4",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5",
+        "szepeviktor/phpstan-wordpress": "^2.0",
+        "wp-coding-standards/wpcs": "^3.4"
+    },
+    "autoload-dev": {
+        "classmap": [
+            "sale-keeper/src/"
+        ]
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --no-progress --memory-limit=1G",
+        "style": "phpcs",
+        "integration": "npx --yes @wp-playground/cli@3 php --verbosity=quiet --php=8.4 --mount=./sale-keeper:/wordpress/wp-content/plugins/sale-keeper --mount=./tests:/tests --blueprint=tests/integration/blueprint.json -- /tests/integration/run.php"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        },
+        "sort-packages": true
+    }
+}

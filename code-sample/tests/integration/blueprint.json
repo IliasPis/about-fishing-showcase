@@ -1,0 +1,13 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "steps": [
+    {
+      "step": "installPlugin",
+      "pluginData": { "resource": "wordpress.org/plugins", "slug": "woocommerce" }
+    },
+    {
+      "step": "activatePlugin",
+      "pluginPath": "sale-keeper/sale-keeper.php"
+    }
+  ]
+}

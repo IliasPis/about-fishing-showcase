@@ -1,0 +1,24 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/wp-admin/post.php?post=100&action=edit",
+  "login": true,
+  "steps": [
+    {
+      "step": "installPlugin",
+      "pluginData": { "resource": "wordpress.org/plugins", "slug": "woocommerce" }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "git:directory",
+        "url": "https://github.com/IliasPis/about-fishing-showcase",
+        "ref": "main",
+        "path": "code-sample/sale-keeper"
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; update_option('woocommerce_currency', 'EUR'); wp_insert_post(['import_id' => 100, 'post_type' => 'product', 'post_status' => 'publish', 'post_title' => 'Spinning rod 2.40 m']); $rod = wc_get_product(100); $rod->set_regular_price('49.90'); $rod->set_sale_price('39.90'); $rod->set_date_on_sale_to(date('Y-m-t', strtotime('first day of next month'))); $rod->save(); update_option('woocommerce_onboarding_profile', ['skipped' => true]); update_option('woocommerce_task_list_hidden', 'yes'); delete_transient('_wc_activation_redirect');"
+    }
+  ]
+}
